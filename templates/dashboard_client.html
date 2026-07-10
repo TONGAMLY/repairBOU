@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon espace - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_client.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: {{ couleur_accent }};
+            --accent-strong: color-mix(in srgb, {{ couleur_accent }} 72%, #0f172a);
+            --accent-soft: color-mix(in srgb, {{ couleur_accent }} 14%, white);
+            --accent-soft-strong: color-mix(in srgb, {{ couleur_accent }} 22%, white);
+        }
+    </style>
+</head>
+<body class="dash-body">
+
+    <!-- TOP NAV -->
+    <header class="dash-header">
+        <div class="dash-header-left">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>repairBOU</span>
+        </div>
+        <a href="{{ url_for('dashboard.client_accueil') }}" class="tab-btn btn-retour-accueil">
+    <i class="fa-solid fa-arrow-left"></i> Accueil
+</a>
+
+        <nav class="dash-tabs">
+            <button class="tab-btn active" data-tab="accueil"><i class="fa-solid fa-house"></i> Tableau de bord</button>
+            <button class="tab-btn" data-tab="rendezvous"><i class="fa-solid fa-calendar-check"></i> Prendre RDV</button>
+            <button class="tab-btn" data-tab="profil"><i class="fa-solid fa-user"></i> Profil</button>
+            <button class="tab-btn" data-tab="historique"><i class="fa-solid fa-clock-rotate-left"></i> Historique</button>
+            <button class="tab-btn" data-tab="notifications">
+                <i class="fa-solid fa-bell"></i> Notifications
+                {% set non_lues = notifications_list | selectattr("lu", "equalto", false) | list %}
+                {% if non_lues|length > 0 %}
+                <span class="badge">{{ non_lues|length }}</span>
+                {% endif %}
+            </button>
+        </nav>
+
+        <div class="dash-header-right">
+            <div class="avatar-menu">
+                {% if user.photo %}
+                <img src="{{ url_for('static', filename=user.photo) }}" class="avatar-photo" alt="avatar">
+                {% else %}
+                <div class="avatar-circle">{{ user.prenom[0] }}{{ user.nom[0] }}</div>
+                {% endif %}
+                <span>{{ user.prenom }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn-logout" title="Déconnexion">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- BANDEAU STRUCTURE --
+   
+    <section class="structure-banner">
+        <div class="structure-banner-overlay"></div>
+        <img src="{{ structure.image if structure.image else url_for('static', filename='images/structure-default.png') }}" alt="{{ structure.nom }}" class="structure-img">
+        <div class="structure-info">
+            <h3>{{ structure.nom }}</h3>
+            <p><i class="fa-solid fa-location-dot"></i> {{ structure.adresse }} &nbsp; | &nbsp; <i class="fa-solid fa-phone"></i> {{ structure.contact }}</p>
+        </div>
+    </section>
+    
+
+    <main class="dash-main">
+
+        <!-- ACCUEIL VITRINE DE LA STRUCTURE -->
+        <!-- TABLEAU DE BORD -->
+        <section class="tab-content active" id="tab-accueil">
+            <h2 class="section-heading">Bienvenue, {{ user.prenom }} 👋</h2>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                    <div>
+                        <h4>Prochain rendez-vous</h4>
+                        {% if rendezvous_list %}
+                            <p>{{ rendezvous_list[0].date }} à {{ rendezvous_list[0].heure }}</p>
+                        {% else %}
+                            <p>Aucun rendez-vous prévu</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div>
+                        <h4>Statut réparation en cours</h4>
+                        {% if rendezvous_list %}
+                            <p>{{ rendezvous_list[0].statut }}</p>
+                        {% else %}
+                            <p>Aucune réparation en cours</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-bell"></i></div>
+                    <div>
+                        <h4>Notifications non lues</h4>
+                        <p>{{ non_lues|length }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h3>Besoin d'une réparation ?</h3>
+                    <p>Prenez rendez-vous en quelques clics et suivez votre réparation en temps réel.</p>
+                </div>
+                <i class="fa-solid fa-mobile-screen-button welcome-icon"></i>
+            </div>
+        </section>
+
+        <!-- PROFIL -->
+        <section class="tab-content" id="tab-profil">
+            <h2 class="section-heading">Mon profil</h2>
+
+            <div class="profil-grid">
+
+                <div class="profil-photo-card">
+                    <h3><i class="fa-solid fa-image"></i> Photo de profil</h3>
+                    {% if user.photo %}
+                    <img src="{{ url_for('static', filename=user.photo) }}" class="photo-preview" alt="photo profil">
+                    {% else %}
+                    <div class="photo-preview-placeholder">{{ user.prenom[0] }}{{ user.nom[0] }}</div>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('dashboard.modifier_photo') }}" enctype="multipart/form-data" class="photo-form">
+                        <label class="btn-upload">
+                            <i class="fa-solid fa-camera"></i> Choisir une image
+                            <input type="file" name="photo" accept="image/*" onchange="this.form.submit()" hidden>
+                        </label>
+                    </form>
+                </div>
+
+                <div class="profil-info-card">
+                    <h3><i class="fa-solid fa-user-pen"></i> Informations personnelles</h3>
+                    <form method="POST" action="{{ url_for('dashboard.modifier_profil') }}" class="profil-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nom</label>
+                                <input type="text" name="nom" value="{{ user.nom }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Prénom</label>
+                                <input type="text" name="prenom" value="{{ user.prenom }}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="{{ user.email }}" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" name="telephone" value="{{ user.telephone }}" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Enregistrer les modifications</button>
+                    </form>
+                </div>
+
+                <div class="profil-password-card">
+                    <h3><i class="fa-solid fa-lock"></i> Modifier le mot de passe</h3>
+                    <form method="POST" action="{{ url_for('dashboard.modifier_motdepasse') }}" class="profil-form">
+                        <div class="form-group">
+                            <label>Mot de passe actuel</label>
+                            <input type="password" name="ancien_mdp" required placeholder="••••••••">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nouveau mot de passe</label>
+                                <input type="password" name="nouveau_mdp" required placeholder="••••••••">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirmer</label>
+                                <input type="password" name="confirmer_mdp" required placeholder="••••••••">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Changer le mot de passe</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRENDRE RENDEZ-VOUS -->
+        <section class="tab-content" id="tab-rendezvous">
+            <h2 class="section-heading">Prendre un rendez-vous</h2>
+
+            <form method="POST" action="{{ url_for('dashboard.prendre_rendezvous') }}" class="rdv-form">
+
+
+                 <div class="rdv-step">
+                    <h3><i class="fa-solid fa-list-check"></i> Choisissez un service</h3>
+                    <input type="hidden" name="service_choisi" id="service_choisi" required>
+                    <div class="service-select-grid">
+                        {% for service in services_structure %}
+                        <div class="service-select-card" data-service="{{ service.nom }}">
+                            <img src="{{ service.image }}" alt="{{ service.nom }}">
+                            <span>{{ service.nom }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="rdv-step">
+                    <h3><i class="fa-solid fa-pen"></i> Décrivez la panne</h3>
+                    <div class="form-group">
+                        <label>Appareil concerné</label>
+                        <input type="text" name="appareil" placeholder="Ex: Smartphone Samsung A14" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description de la panne</label>
+                        <textarea name="panne" rows="3" placeholder="Décrivez les symptômes observés..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="rdv-step">
+                    <h3><i class="fa-solid fa-calendar-days"></i> Choisissez une date et un horaire</h3>
+                    <input type="hidden" name="date_creneau" id="date_creneau">
+                    <input type="hidden" name="heure_creneau" id="heure_creneau">
+
+                    {% if creneaux %}
+                    <div class="calendar-section">
+                        <p class="calendar-label">📅 Sélectionnez une date</p>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+
+                        <p class="calendar-label" id="heuresLabel" style="display:none;">🕐 Sélectionnez une heure</p>
+                        <div class="heures-grid" id="heuresGrid"></div>
+                    </div>
+
+                    <script id="creneauxData" type="application/json">
+                        {{ creneaux | tojson }}
+                    </script>
+                    {% else %}
+                    <p class="no-creneau">Aucun créneau disponible pour le moment. Revenez plus tard.</p>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-primary">Confirmer le rendez-vous</button>
+            </form>
+        </section>
+
+        <!-- HISTORIQUE -->
+        <section class="tab-content" id="tab-historique">
+            <h2 class="section-heading">Historique de mes rendez-vous</h2>
+            {% if rendezvous_list %}
+            <div class="historique-list">
+                {% for rdv in rendezvous_list %}
+                <div class="historique-card">
+                    <div class="historique-date">
+                        <i class="fa-solid fa-calendar"></i> {{ rdv.date }} à {{ rdv.heure }}
+                    </div>
+                    <div class="historique-details">
+                        <strong>{{ rdv.appareil }}</strong>
+                        <p>{{ rdv.descriptionPanne }}</p>
+                    </div>
+                    <span class="statut-badge">{{ rdv.statut }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-data">Aucun rendez-vous pour le moment.</p>
+            {% endif %}
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="tab-content" id="tab-notifications">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                <h2 class="section-heading" style="margin:0;">Mes notifications</h2>
+                {% if notifications_list %}
+                <button class="btn-primary" id="btn-client-marquer-tout-lu" style="padding:0.5rem 1rem; font-size:0.85rem; width:auto;">
+                    <i class="fa-solid fa-check-double"></i> Tout marquer comme lu
+                </button>
+                {% endif %}
+            </div>
+            {% if notifications_list %}
+            <div class="notif-list" id="client-notif-list-container">
+                {% for notif in notifications_list %}
+                <div class="notif-card {{ 'non-lue' if not notif.lu else '' }}" data-id="{{ notif._id }}">
+                    <i class="fa-solid fa-bell"></i>
+                    <div class="notif-content" style="flex:1;">
+                        <p class="notif-text-clickable" style="cursor:pointer; margin:0;" data-id="{{ notif._id }}">{{ notif.message }}</p>
+                        <span class="notif-date">{{ notif.date }}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                        {% if notif.type == 'pret-recuperer' or "prêt" in notif.message.lower() or "pret" in notif.message.lower() %}
+                            {% if not notif.client_valide %}
+                            <button class="btn-primary btn-sm btn-valider-retrait" data-id="{{ notif._id }}" data-rdv-id="{{ notif.rdv_id or '' }}" style="padding:0.4rem 0.8rem; font-size:0.8rem; background-color:#22c55e; border-color:#22c55e; color:white; border-radius:6px; cursor:pointer;">
+                                OK
+                            </button>
+                            {% else %}
+                            <span style="color:#22c55e; font-weight:bold; font-size:0.85rem;"><i class="fa-solid fa-circle-check"></i> Validé</span>
+                            {% endif %}
+                        {% endif %}
+                        <a href="https://wa.me/?text={{ notif.message | urlencode }}" target="_blank" class="btn-whatsapp" title="Partager sur WhatsApp" style="color:#25d366; font-size:1.2rem; padding:0.2rem 0.5rem;">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        {% if not notif.lu %}
+                        <button class="btn-client-mark-read" data-id="{{ notif._id }}" title="Marquer comme lu" style="background:none; border:none; color:var(--accent); cursor:pointer;">
+                            <i class="fa-solid fa-circle" style="font-size:0.7rem;"></i>
+                        </button>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('dashboard.supprimer_notification', notif_id=notif._id) }}" style="display:inline;">
+                        <button type="submit" class="btn-client-delete" title="Supprimer" style="background:none; border:none; color:#ef4444; cursor:pointer;">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="no-data">Aucune notification pour le moment.</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard_client.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+.inscription-card {
+    max-width: 600px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.structures-section {
+    margin-bottom: 1.5rem;
+}
+
+.structures-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+}
+
+.structures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.structure-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--white);
+}
+
+.structure-card:hover {
+    border-color: var(--rose);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.15);
+}
+
+.structure-card.selected {
+    border-color: var(--rose);
+    background: #fdf2f8;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.2);
+}
+
+.structure-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+}
+
+.structure-card h4 {
+    font-size: 0.9rem;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+}
+
+.structure-card p {
+    font-size: 0.78rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.structure-card p i {
+    color: var(--cyan);
+}
+.erreur-champ {
+    display: block;
+    color: #dc2626;
+    font-size: 0.78rem;
+    margin-top: 0.3rem;
+    min-height: 1rem;
+}
+.form-group select {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: var(--white);
+    transition: border-color 0.2s;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--cyan);
+}

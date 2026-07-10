@@ -1,0 +1,802 @@
+{
+  "structures": [
+    {
+      "_id": {
+        "$oid": "6a41a699be25daeba153629b"
+      },
+      "nom": "FLEXY TECH Douala",
+      "adresse": "Quartier Logbessou, Douala, ",
+      "contact": "650696895",
+      "image": "/static/images/structures/Logo_flexy.jpeg",
+      "grilleTarifaire": [
+        {
+          "typePanne": "\u00c9cran cass\u00e9",
+          "prix": 15000
+        },
+        {
+          "typePanne": "Batterie",
+          "prix": 8000
+        }
+      ],
+      "couleurAccent": "#0891b2",
+      "expertise": "D\u00e9couvrez FLEXY TECH, votre partenaire de confiance pour la r\u00e9paration et la maintenance de vos appareils \u00e9lectroniques. Notre \u00e9quipe de techniciens qualifi\u00e9s met son savoir-faire \u00e0 votre service pour garantir des interventions rapides, fiables et durables, avec un suivi personnalis\u00e9 \u00e0 chaque \u00e9tape.",
+      "services": [
+        {
+          "nom": "Ventes des ordinateurs",
+          "image": "/static/images/services/venteOrdinateurs.jpeg"
+        },
+        {
+          "nom": "R\u00e9paration ordinateurs",
+          "image": "/static/images/services/reparaOrdinateurs.jpeg"
+        },
+        {
+          "nom": "Maintenance des t\u00e9l\u00e9visions",
+          "image": "/static/images/services/T\u00e9l\u00e9.jpeg"
+        },
+        {
+          "nom": "Vente de pi\u00e8ces d\u00e9tach\u00e9es",
+          "image": "/static/images/services/vente.jpeg"
+        }
+      ],
+      "creneaux": [
+        {
+          "date": "2026-07-07",
+          "heure": "08:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-07",
+          "heure": "12:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-07",
+          "heure": "15:35",
+          "disponible": false
+        },
+        {
+          "date": "2026-07-07",
+          "heure": "17:35",
+          "disponible": false
+        },
+        {
+          "date": "2026-07-18",
+          "heure": "08:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-08",
+          "heure": "12:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-18",
+          "heure": "12:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-18",
+          "heure": "15:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-08",
+          "heure": "15:35",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-10",
+          "heure": "12:35",
+          "disponible": true
+        }
+      ],
+      "statut": "actif"
+    },
+    {
+      "_id": {
+        "$oid": "6a433a2f8792d8dffb03c86a"
+      },
+      "nom": "SEGELI Sarl Douala",
+      "adresse": "Quartier Deido, Douala, ",
+      "contact": "696699720",
+      "image": "/static/images/structures/Logo_segeli.jpeg",
+      "grilleTarifaire": [
+        {
+          "typePanne": "\u00c9cran cass\u00e9",
+          "prix": 15000
+        },
+        {
+          "typePanne": "Batterie",
+          "prix": 8000
+        }
+      ],
+      "couleurAccent": "#f97316",
+      "expertise": "SEGELI Sarl, Service G\u00e9n\u00e9ral \u00c9lectronique Informatique, bas\u00e9 \u00e0 Douala. La qualit\u00e9 du mat\u00e9riel utilis\u00e9 et le savoir-faire mis en place nous ont toujours permis de fournir les meilleurs r\u00e9sultats, avec un excellent rapport qualit\u00e9-prix pour nos clients.",
+      "services": [
+        {
+          "nom": "D\u00e9pannage",
+          "description": "Apr\u00e8s diagnostic de votre appareil, nous vous proposons un service de d\u00e9pannage fiable \u00e0 99% et peu on\u00e9reux.",
+          "image": "/static/images/services/depannage.jpeg"
+        },
+        {
+          "nom": "Installation \u00e9lectronique",
+          "description": "L'installation des \u00e9quipements est un art pour nous puisque propret\u00e9, esth\u00e9tique et adaptation sont les ma\u00eetres de nos \u0153uvres.",
+          "image": "/static/images/services/installation-electronique.jpeg"
+        },
+        {
+          "nom": "Installation informatique",
+          "description": "Nous g\u00e9rons vos syst\u00e8mes informatiques tant mat\u00e9riels que logiciels en mettant \u00e0 votre disposition notre g\u00e9nie et savoir-faire.",
+          "image": "/static/images/services/installation-informatique.jpeg"
+        }
+      ],
+      "creneaux": [
+        {
+          "date": "2026-07-03",
+          "heure": "13:15",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-03",
+          "heure": "21:15",
+          "disponible": true
+        },
+        {
+          "date": "2026-07-04",
+          "heure": "10:30",
+          "disponible": false
+        },
+        {
+          "date": "2026-07-05",
+          "heure": "15:30",
+          "disponible": true
+        }
+      ],
+      "statut": "actif"
+    },
+    {
+      "_id": {
+        "$oid": "6a433a55f799de5fd9df288c"
+      },
+      "nom": "ECA Technology Yaound\u00e9",
+      "adresse": "Quartier Eki\u00e9, Yaound\u00e9, ",
+      "contact": "678675423",
+      "image": "/static/images/structures/Logo_ECA.jpeg",
+      "grilleTarifaire": [
+        {
+          "typePanne": "\u00c9cran cass\u00e9",
+          "prix": 15000
+        },
+        {
+          "typePanne": "Batterie",
+          "prix": 8000
+        }
+      ],
+      "couleurAccent": "#7c3aed",
+      "expertise": "D\u00e9couvrez ECA Technology, une entreprise camerounaise sp\u00e9cialis\u00e9e dans la r\u00e9paration \u00e9lectronique et automobile, la formation professionnelle et la conception design. Depuis 2016, nous accompagnons nos clients avec expertise, pr\u00e9cision et un engagement total envers la qualit\u00e9 de nos services.",
+      "services": [
+        {
+          "nom": "Maintenance \u00e9lectronique",
+          "image": "/static/images/services/Maintenance electronique.jpeg"
+        },
+        {
+          "nom": "Maintenance informatique",
+          "image": "/static/images/services/Maintenance informatique.jpeg"
+        },
+        {
+          "nom": "Formation professionnelle",
+          "image": "/static/images/services/formation.jpeg"
+        },
+        {
+          "nom": "Conception design",
+          "image": "/static/images/services/design.jpeg"
+        }
+      ],
+      "creneaux": [
+        {
+          "date": "2026-07-18",
+          "heure": "10:00",
+          "disponible": false
+        },
+        {
+          "date": "2026-07-07",
+          "heure": "15:00",
+          "disponible": false
+        }
+      ],
+      "statut": "actif"
+    }
+  ],
+  "utilisateurs": [
+    {
+      "_id": {
+        "$oid": "6a432d0282c1be98bc159bc6"
+      },
+      "nom": "CHEUFFA",
+      "prenom": "Arold",
+      "email": "cheuffaarold@gmail.com",
+      "telephone": "694985678",
+      "motDePasse": "$2b$12$.XhxmG1MW4rO4djKktUlZ.cR/48YGqX0DNnS1wXpyrFILlO7dBnwq",
+      "role": "client",
+      "photo": "uploads/profils/6a432d0282c1be98bc159bc6_IMG_0693.JPG",
+      "structurePreferee_id": "6a41a699be25daeba153629b",
+      "structure_id": null,
+      "disponibilites": [],
+      "questionSecrete": "ville",
+      "reponseSecrete": "$2b$12$Rc5o7UJ18kSlt1Zmfp7uI.XEF3b2MWcRs1PE7HQF0DCaEr/DUw9IS",
+      "sexe": "M"
+    },
+    {
+      "_id": {
+        "$oid": "6a434378590c474699ef3ee5"
+      },
+      "nom": "TONGAMBOU",
+      "prenom": "Lyns",
+      "email": "tongamboulyns@gmail.com",
+      "telephone": "682132701",
+      "motDePasse": "$2b$12$BKxdgJ0oTNZGSYSr9Y7IGuu2nJc9P69FkLRtvOQR4RuwVx0JBnOhu",
+      "role": "client",
+      "photo": "uploads/profils/6a434378590c474699ef3ee5_IMG_1403.JPG",
+      "structurePreferee_id": "6a433a55f799de5fd9df288c",
+      "structure_id": null,
+      "disponibilites": [],
+      "questionSecrete": "plat",
+      "reponseSecrete": "$2b$12$NIDIvJLbrHceZX12keb3n.sWjB.dKFJW20OTukDfMUyxK3JvZukTe",
+      "sexe": "F"
+    },
+    {
+      "_id": {
+        "$oid": "6a43566ac684bda8ba52a232"
+      },
+      "nom": "KAYEP II",
+      "prenom": "Michel",
+      "email": "kayepmichel@gmail.com",
+      "telephone": "688047951",
+      "motDePasse": "$2b$12$SCY05GGObGreplqAI5pjPeezPlVjdIkReA1ekj9C5rFL1V2T8r1W.",
+      "role": "client",
+      "photo": "uploads/profils/6a43566ac684bda8ba52a232_IMG_3132.PNG",
+      "structurePreferee_id": "6a433a2f8792d8dffb03c86a",
+      "structure_id": null,
+      "disponibilites": [],
+      "questionSecrete": "ecole",
+      "reponseSecrete": "$2b$12$Yy5JOkzzo8KbabvoYZ.BHezH/hli/HMTsAepInwuNvWrkGB554Fmi",
+      "sexe": "M"
+    },
+    {
+      "_id": {
+        "$oid": "6a43a2dc24d31ef20c9f8bfb"
+      },
+      "nom": "CHEUGOUE",
+      "prenom": "Corine",
+      "email": "corinecheugoue@gmail.com",
+      "telephone": "679182102",
+      "motDePasse": "$2b$12$YcAr4oRAAdp1cpU30VxcL.cdCLo5N7/3iwUgnKHU1YEoosAXC/45y",
+      "role": "client",
+      "photo": "uploads/profils/6a43a2dc24d31ef20c9f8bfb_IMG_1375.PNG",
+      "structurePreferee_id": "6a41a699be25daeba153629b",
+      "structure_id": null,
+      "disponibilites": [],
+      "questionSecrete": "animal",
+      "reponseSecrete": "$2b$12$ZeEoMBumVjneDq.NYnQ7DuBik41pbqy/imm0OMaIMuwUTgRZR2tcq",
+      "sexe": "F"
+    },
+    {
+      "_id": {
+        "$oid": "6a44f8c9b6ef94f5586a3fca"
+      },
+      "nom": "KAMENI",
+      "prenom": "Solange",
+      "specialite": "",
+      "email": "kamenisolange@gmail.com",
+      "telephone": "679182102",
+      "motDePasse": "$2b$12$lWVdVpmZzZweTQPaCM9j2uYhgvQM.K4zkUezgWFC35IrDqPDw52xC",
+      "role": "secretaire",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a55f799de5fd9df288c",
+      "disponibilites": [],
+      "sexe": "F"
+    },
+    {
+      "_id": {
+        "$oid": "6a44f922b6ef94f5586a3fcb"
+      },
+      "nom": "ABOUBAKAR",
+      "prenom": "MARTIN",
+      "specialite": "maintenance electronique",
+      "email": "aboubakarmartin@gmail.com",
+      "telephone": "657987654",
+      "motDePasse": "$2b$12$.5wxpaDfFlgwdr6WYRJfbu15/qawqt0mXT9s1D9PlCM30nSvfpr.a",
+      "role": "technicien",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a55f799de5fd9df288c",
+      "disponibilites": [],
+      "sexe": "M"
+    },
+    {
+      "_id": {
+        "$oid": "6a44fe4244553f92ca4ceeef"
+      },
+      "nom": "BAKAYOCO",
+      "prenom": "Alain",
+      "specialite": "maintenance informatique",
+      "email": "bacayocoalain@gmail.com",
+      "telephone": "675138006",
+      "motDePasse": "$2b$12$1IeQEd5gsOm68IK1P3HnSOWHiIQpMmleX22Zp6bVL664GM2EjTuDa",
+      "role": "technicien",
+      "photo": "uploads/profils/6a44fe4244553f92ca4ceeef_NYCL7633.PNG",
+      "structurePreferee_id": null,
+      "structure_id": "6a433a55f799de5fd9df288c",
+      "disponibilites": [],
+      "sexe": ""
+    },
+    {
+      "_id": {
+        "$oid": "6a44feb88868589376eb1cdf"
+      },
+      "nom": "ADMIN",
+      "prenom": "ECA",
+      "email": "admineca@gmail.com",
+      "motDePasse": "$2b$12$19EEpTEPJzz.g8lBDpNVCu3bghVRqQPiC4ofwzXM0Xi.CubI9RXNe",
+      "telephone": "678675423",
+      "role": "structure_admin",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a55f799de5fd9df288c",
+      "sexe": "sexe",
+      "disponibilites": [],
+      "statut": "actif"
+    },
+    {
+      "_id": {
+        "$oid": "6a450270f47179ecad9b9a91"
+      },
+      "nom": "TCHAMBA",
+      "prenom": "Yves",
+      "email": "tchambayves@gmail.com",
+      "motDePasse": "$2b$12$ur9626UlBCXuoKiONHmETOxtFsUDiRqK833WEt.4UkpEeAfmTa57m",
+      "telephone": "696336286",
+      "role": "structure_admin",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a41a699be25daeba153629b",
+      "sexe": "sexe",
+      "disponibilites": [],
+      "statut": "actif"
+    },
+    {
+      "_id": {
+        "$oid": "6a45c5b0213b823a70cbae3c"
+      },
+      "nom": "NGONO",
+      "prenom": "Anabelle",
+      "email": "ngonoanabelle@gmail.com",
+      "telephone": "689097654",
+      "motDePasse": "$2b$12$ll2Ta2gCwtuUuDfVaze0sOXdVsqjEHNNwDA5ijOXLvYk4z3jd93Qe",
+      "role": "secretaire",
+      "specialite": "maintenance electronique",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a41a699be25daeba153629b",
+      "disponibilites": []
+    },
+    {
+      "_id": {
+        "$oid": "6a45c64e213b823a70cbae3d"
+      },
+      "nom": "Djuna",
+      "prenom": "Fid\u00e8le",
+      "email": "djunafidele@gmail.com",
+      "telephone": "654780934",
+      "motDePasse": "$2b$12$ejanu0M1b50uwwMZOWCI0.nouYkaP5/.w3QF8o86tSEI1Fkyj9OWy",
+      "role": "technicien",
+      "specialite": "maintenance informatique",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a41a699be25daeba153629b",
+      "disponibilites": []
+    },
+    {
+      "_id": {
+        "$oid": "6a45c82045d2686ff3c4b913"
+      },
+      "nom": "ADMIN",
+      "prenom": "Segeli",
+      "email": "adminsegeli@gmail.com",
+      "motDePasse": "$2b$12$g3QdJ5wv0N3Zz3iIspsm.eSsuSopXbzB9rIeqFM8xKaPGp6xOO0HC",
+      "telephone": "696336288",
+      "role": "structure_admin",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a2f8792d8dffb03c86a",
+      "sexe": "",
+      "disponibilites": [],
+      "statut": "actif"
+    },
+    {
+      "_id": {
+        "$oid": "6a45e0c91561e603770fcdf6"
+      },
+      "nom": "Marc",
+      "prenom": "Darel",
+      "email": "marcdarel@gmail.com",
+      "telephone": "656780978",
+      "motDePasse": "$2b$12$JTD2SdGKr68abL2adOCzteTXE1/GhT1CKl0Tsw0ZTRw8sWkueFwRS",
+      "role": "technicien",
+      "specialite": "maintenance informatique",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a41a699be25daeba153629b",
+      "disponibilites": []
+    },
+    {
+      "_id": {
+        "$oid": "6a463a191561e603770fcdff"
+      },
+      "nom": "KOYAGASSOLOMO",
+      "prenom": "ELVIRA",
+      "email": "elvira@gmail.com",
+      "telephone": "678091956",
+      "motDePasse": "$2b$12$peDTh.3S.3MQJdGG2hwEf.AXllYdbWWaWFW.I9yAOZSsvHuTr/XOC",
+      "role": "client",
+      "photo": null,
+      "structurePreferee_id": "6a433a55f799de5fd9df288c",
+      "structure_id": null,
+      "disponibilites": [],
+      "questionSecrete": "F",
+      "reponseSecrete": "$2b$12$rc18D1KtORN6RMo/rhPIyOXCEnq2ZB.TT72P9BM/DyUBdtIB1PdY2"
+    },
+    {
+      "_id": {
+        "$oid": "6a4771304b5c883e98c62483"
+      },
+      "nom": "NGOUNOU",
+      "prenom": "Ernestine",
+      "email": "ngounouernestine@gmail.com",
+      "telephone": "697653409",
+      "motDePasse": "$2b$12$LHjuBsnXTZ4H2V.1yqruGeox4ZG/swMwHdP9sgMCOVY2OkaatoPdG",
+      "role": "secretaire",
+      "specialite": "maintenance electronique",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a2f8792d8dffb03c86a",
+      "disponibilites": []
+    },
+    {
+      "_id": {
+        "$oid": "6a4776824b5c883e98c62486"
+      },
+      "nom": "ABESSOLO",
+      "prenom": "Jean",
+      "email": "abessolojean@gmail.com",
+      "telephone": "675138006",
+      "motDePasse": "$2b$12$yLthP9PG7AoDk4.ZeeNr3OxyvvuDgH2gZFrpLObhVDxee2Q3gm2e.",
+      "role": "technicien",
+      "specialite": "les deux",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a2f8792d8dffb03c86a",
+      "disponibilites": []
+    },
+    {
+      "_id": {
+        "$oid": "6a4779904b5c883e98c62487"
+      },
+      "nom": "Djuna",
+      "prenom": "dadju",
+      "email": "djunadadju@gmail.com",
+      "telephone": "654324698",
+      "motDePasse": "$2b$12$dpvRSS7RwuZ9U4aZEWgRfOiUUYk9sUHczhamLS.jrGu3y1Pinhi4W",
+      "role": "technicien",
+      "specialite": "maintenance informatique",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": "6a433a2f8792d8dffb03c86a",
+      "disponibilites": []
+    },
+    {
+      "_id": {
+        "$oid": "6a4d1341d405c91de96f2fa6"
+      },
+      "nom": "TONGAMBOU",
+      "prenom": "Lyns",
+      "email": "tongamboulyns@icloud.com",
+      "motDePasse": "$2b$12$Pt5vRQMbkvLvnbB..AMPx.xfubhfdBzNPuRm0WLDITqQZWgIo1jEO",
+      "telephone": "682132701",
+      "role": "admin",
+      "photo": null,
+      "structurePreferee_id": null,
+      "structure_id": null,
+      "disponibilites": [],
+      "dateCreation": "28/06/2026"
+    }
+  ],
+  "notifications": [
+    {
+      "_id": {
+        "$oid": "6a4a22a8b64ab6b91ada66ba"
+      },
+      "destinataire_id": "6a463a191561e603770fcdff",
+      "message": "Votre r\u00e9paration est maintenant en cours.",
+      "date": "05/07/2026 10:23",
+      "type": "mise-\u00e0-jour",
+      "lu": true
+    },
+    {
+      "_id": {
+        "$oid": "6a4aaf177655bf877190d089"
+      },
+      "destinataire_id": "6a44f8c9b6ef94f5586a3fca",
+      "message": "Nouveau rendez-vous : Lyns TONGAMBOU \u2014 Appareil : Ordinateur \u2014 Panne : Le t\u00e9l\u00e9chargement des fichiers est lent \u2014 Date : 2026-07-18 \u00e0 10:00.",
+      "date": "05/07/2026 20:23",
+      "type": "nouveau-rdv",
+      "lu": false,
+      "client_nom": "Lyns TONGAMBOU",
+      "appareil": "Ordinateur",
+      "panne": "Le t\u00e9l\u00e9chargement des fichiers est lent",
+      "date_rdv": "2026-07-18",
+      "heure_rdv": "10:00"
+    },
+    {
+      "_id": {
+        "$oid": "6a4aba705adcc73209d45590"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Nouveau rendez-vous : Corine CHEUGOUE \u2014 Appareil : Ordinateur \u2014 Panne : La machine est tr\u00e8s lente au d\u00e9marrage \u2014 Date : 2026-07-06 \u00e0 12:35.",
+      "date": "05/07/2026 21:11",
+      "type": "nouveau-rdv",
+      "lu": true,
+      "client_nom": "Corine CHEUGOUE",
+      "appareil": "Ordinateur",
+      "panne": "La machine est tr\u00e8s lente au d\u00e9marrage",
+      "date_rdv": "2026-07-06",
+      "heure_rdv": "12:35"
+    },
+    {
+      "_id": {
+        "$oid": "6a4abc005adcc73209d45592"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "La r\u00e9paration du client Corine CHEUGOUE est termin\u00e9e et pr\u00eate \u00e0 \u00eatre r\u00e9cup\u00e9r\u00e9e.",
+      "date": "05/07/2026 21:18",
+      "type": "technicien-notification",
+      "lu": true,
+      "rdv_id": "6a4aba705adcc73209d4558e",
+      "client_id": "6a43a2dc24d31ef20c9f8bfb"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ac3b55adcc73209d45594"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Le technicien a termin\u00e9 la r\u00e9paration et l'appareil de Corine CHEUGOUE est pr\u00eat \u00e0 \u00eatre r\u00e9cup\u00e9r\u00e9.",
+      "date": "05/07/2026 21:51",
+      "type": "technicien-notification",
+      "lu": true,
+      "rdv_id": "6a4aba705adcc73209d4558e",
+      "client_id": "6a43a2dc24d31ef20c9f8bfb"
+    },
+    {
+      "_id": {
+        "$oid": "6a4cdf3068ebb3d0b4434ee3"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Nouveau rendez-vous : Corine CHEUGOUE \u2014 Appareil : Ordinateur \u2014 Panne : L'installation des logiciels est lent \u2014 Date : 2026-07-07 \u00e0 12:35.",
+      "date": "07/07/2026 12:12",
+      "type": "nouveau-rdv",
+      "lu": true,
+      "client_nom": "Corine CHEUGOUE",
+      "appareil": "Ordinateur",
+      "panne": "L'installation des logiciels est lent",
+      "date_rdv": "2026-07-07",
+      "heure_rdv": "12:35"
+    },
+    {
+      "_id": {
+        "$oid": "6a4cdf9268ebb3d0b4434ee4"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre appareil a bien \u00e9t\u00e9 enregistr\u00e9 par la secr\u00e9taire.",
+      "date": "07/07/2026 12:14",
+      "type": "mise-\u00e0-jour",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4cdfa468ebb3d0b4434ee5"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre r\u00e9paration est maintenant en cours.",
+      "date": "07/07/2026 12:14",
+      "type": "mise-\u00e0-jour",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce0da68ebb3d0b4434ee6"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "La r\u00e9paration du client Corine CHEUGOUE est termin\u00e9e et pr\u00eate \u00e0 \u00eatre r\u00e9cup\u00e9r\u00e9e.",
+      "date": "07/07/2026 12:19",
+      "type": "technicien-notification",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1",
+      "client_id": "6a43a2dc24d31ef20c9f8bfb"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce0da68ebb3d0b4434ee7"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre r\u00e9paration est termin\u00e9e.",
+      "date": "07/07/2026 12:19",
+      "type": "mise-\u00e0-jour",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce0ef68ebb3d0b4434ee8"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Le technicien a termin\u00e9 la r\u00e9paration et l'appareil de Corine CHEUGOUE est pr\u00eat \u00e0 \u00eatre r\u00e9cup\u00e9r\u00e9.",
+      "date": "07/07/2026 12:20",
+      "type": "technicien-notification",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1",
+      "client_id": "6a43a2dc24d31ef20c9f8bfb"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce0ef68ebb3d0b4434ee9"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre appareil est pr\u00eat \u00e0 \u00eatre r\u00e9cup\u00e9r\u00e9.",
+      "date": "07/07/2026 12:20",
+      "type": "pret-recuperer",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1",
+      "client_valide": true
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce2b968ebb3d0b4434eea"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Le client Corine CHEUGOUE a valid\u00e9 le retrait pour l'appareil Ordinateur.",
+      "date": "07/07/2026 12:27",
+      "type": "client-validation",
+      "lu": true,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce2b968ebb3d0b4434eeb"
+      },
+      "destinataire_id": "6a45c64e213b823a70cbae3d",
+      "message": "Le client Corine CHEUGOUE a valid\u00e9 le retrait du dispositif Ordinateur.",
+      "date": "07/07/2026 12:27",
+      "type": "client-validation",
+      "lu": false,
+      "rdv_id": "6a4cdf3068ebb3d0b4434ee1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce42868ebb3d0b4434eec"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre appareil Ordinateur a \u00e9t\u00e9 retir\u00e9 avec succ\u00e8s. Merci de votre confiance !",
+      "date": "07/07/2026 12:34",
+      "type": "retrait-confirme",
+      "lu": true
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce67e68ebb3d0b4434eee"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre rendez-vous du 2026-07-07 \u00e0 15:35 a \u00e9t\u00e9 enregistr\u00e9 et est en attente de confirmation.",
+      "date": "07/07/2026 12:43",
+      "type": "rendez-vous",
+      "lu": true
+    },
+    {
+      "_id": {
+        "$oid": "6a4ce67e68ebb3d0b4434eef"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Nouveau rendez-vous : Corine CHEUGOUE \u2014 Appareil : T\u00e9l\u00e9phone \u2014 Panne : Le bouton d'allumage ne fonctionne pas \u2014 Date : 2026-07-07 \u00e0 15:35.",
+      "date": "07/07/2026 12:43",
+      "type": "nouveau-rdv",
+      "lu": false,
+      "client_nom": "Corine CHEUGOUE",
+      "appareil": "T\u00e9l\u00e9phone",
+      "panne": "Le bouton d'allumage ne fonctionne pas",
+      "date_rdv": "2026-07-07",
+      "heure_rdv": "15:35"
+    },
+    {
+      "_id": {
+        "$oid": "6a4d0cc968ebb3d0b4434ef0"
+      },
+      "destinataire_id": "6a44f8c9b6ef94f5586a3fca",
+      "message": "Demande de modification de disponibilit\u00e9 du technicien MARTIN ABOUBAKAR : Demain je suis libre \u00e0 partir de 12h30",
+      "date": "07/07/2026 15:27",
+      "type": "demande-disponibilite",
+      "lu": false,
+      "technicien_id": "6a44f922b6ef94f5586a3fcb"
+    },
+    {
+      "_id": {
+        "$oid": "6a4d0d9668ebb3d0b4434ef2"
+      },
+      "destinataire_id": "6a432d0282c1be98bc159bc6",
+      "message": "Votre rendez-vous du 2026-07-07 \u00e0 17:35 a \u00e9t\u00e9 enregistr\u00e9 et est en attente de confirmation.",
+      "date": "07/07/2026 15:30",
+      "type": "rendez-vous",
+      "lu": false
+    },
+    {
+      "_id": {
+        "$oid": "6a4d0d9668ebb3d0b4434ef3"
+      },
+      "destinataire_id": "6a45c5b0213b823a70cbae3c",
+      "message": "Nouveau rendez-vous : Arold CHEUFFA \u2014 Appareil : Ordinateur \u2014 Panne : Mon ordinateur ne s'allume plus \u2014 Date : 2026-07-07 \u00e0 17:35.",
+      "date": "07/07/2026 15:30",
+      "type": "nouveau-rdv",
+      "lu": false,
+      "client_nom": "Arold CHEUFFA",
+      "appareil": "Ordinateur",
+      "panne": "Mon ordinateur ne s'allume plus",
+      "date_rdv": "2026-07-07",
+      "heure_rdv": "17:35"
+    },
+    {
+      "_id": {
+        "$oid": "6a4d0dcf68ebb3d0b4434ef4"
+      },
+      "destinataire_id": "6a432d0282c1be98bc159bc6",
+      "message": "Le diagnostic de votre appareil a \u00e9t\u00e9 effectu\u00e9.",
+      "date": "07/07/2026 15:31",
+      "type": "mise-\u00e0-jour",
+      "lu": false,
+      "rdv_id": "6a4d0d9668ebb3d0b4434ef1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4d0e0c68ebb3d0b4434ef5"
+      },
+      "destinataire_id": "6a432d0282c1be98bc159bc6",
+      "message": "Votre r\u00e9paration est maintenant en cours.",
+      "date": "07/07/2026 15:32",
+      "type": "mise-\u00e0-jour",
+      "lu": false,
+      "rdv_id": "6a4d0d9668ebb3d0b4434ef1"
+    },
+    {
+      "_id": {
+        "$oid": "6a4d0e2668ebb3d0b4434ef6"
+      },
+      "destinataire_id": "6a43a2dc24d31ef20c9f8bfb",
+      "message": "Votre r\u00e9paration est maintenant en cours.",
+      "date": "07/07/2026 15:33",
+      "type": "mise-\u00e0-jour",
+      "lu": false,
+      "rdv_id": "6a4ce67e68ebb3d0b4434eed"
+    }
+  ],
+  "logs_activite": [
+    {
+      "_id": {
+        "$oid": "6a4d146a68ebb3d0b4434ef7"
+      },
+      "date": "07/07/2026",
+      "heure": "15:59",
+      "utilisateur": "Lyns TONGAMBOU",
+      "action": "Mise \u00e0 jour des param\u00e8tres syst\u00e8me",
+      "details": {}
+    }
+  ]
+}

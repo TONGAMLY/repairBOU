@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+    <a href="{{ url_for('auth.login') }}" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Connexion
+    </a>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h1 class="login-welcome">BIENVENUE À repairBOU</h1>
+            <div class="login-logo"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h2 class="login-title">{{ question }}</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.verifier_question') }}" class="login-form">
+                <div class="form-group">
+                    <label for="reponse">Votre réponse</label>
+                    <input type="text" id="reponse" name="reponse" required placeholder="Réponse">
+                </div>
+                <button type="submit" class="btn-login">Vérifier</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

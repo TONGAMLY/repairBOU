@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace technicien - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_technicien.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: {{ couleur_accent }};
+            --accent-strong: color-mix(in srgb, {{ couleur_accent }} 72%, #0f172a);
+            --accent-soft: color-mix(in srgb, {{ couleur_accent }} 14%, white);
+            --accent-soft-strong: color-mix(in srgb, {{ couleur_accent }} 22%, white);
+        }
+    </style>
+</head>
+<body class="tech-body">
+<div class="tech-layout">
+    <aside class="tech-sidebar">
+        <div class="tech-brand">
+            <div class="tech-brand-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <div>
+                <h3>repairBOU</h3>
+                <p>Espace technicien</p>
+            </div>
+        </div>
+        <nav class="tech-nav">
+            <button class="tech-nav-btn active" data-target="accueil"><i class="fa-solid fa-gauge-high"></i> Tableau de bord</button>
+            <button class="tech-nav-btn" data-target="clients"><i class="fa-solid fa-users"></i> Mes clients</button>
+            <button class="tech-nav-btn" data-target="reparations"><i class="fa-solid fa-screwdriver-wrench"></i> Réparations</button>
+            <button class="tech-nav-btn" data-target="historique-reparations"><i class="fa-solid fa-clock-rotate-left"></i> Historique réparations</button>
+            <button class="tech-nav-btn" data-target="historique-rendezvous"><i class="fa-solid fa-calendar-days"></i> Historique rendez-vous</button>
+            <button class="tech-nav-btn" data-target="disponibilites"><i class="fa-solid fa-clock"></i> Disponibilités</button>
+            <button class="tech-nav-btn" data-target="notifications"><i class="fa-solid fa-bell"></i> Notifications</button>
+            <button class="tech-nav-btn" data-target="profil"><i class="fa-solid fa-user-circle"></i> Profil</button>
+        </nav>
+        <a href="{{ url_for('auth.logout') }}" class="tech-logout"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+    </aside>
+    <main class="tech-main">
+        <div class="tech-topbar">
+            <div>
+                <p class="tech-kicker">Bonjour {{ user.prenom }} {{ user.nom }}</p>
+                <h2>Bienvenue dans votre espace technicien</h2>
+            </div>
+            <div class="tech-topbar-meta">
+                <span><i class="fa-solid fa-building"></i> {{ structure.nom if structure else 'Structure' }}</span>
+                <span><i class="fa-solid fa-location-dot"></i> {{ structure.adresse if structure and structure.adresse else 'Adresse à définir' }}</span>
+                <span><i class="fa-solid fa-bell"></i> {{ notifications | selectattr('lu', 'equalto', false) | list | length }} non lue(s)</span>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="tech-panel active" id="panel-accueil">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Tableau de bord</p>
+                    <h2>Vue d'ensemble</h2>
+                </div>
+                <div class="tech-summary">
+                    <span><strong>{{ notifications | selectattr('lu', 'equalto', false) | list | length }}</strong> notifications non lues</span>
+                    <span><strong>{{ clients_count }}</strong> clients assignés</span>
+                </div>
+            </div>
+            <div class="tech-cards-grid">
+                <button class="info-card stat-card-btn" data-target="reparations">
+                    <div class="info-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                    <div>
+                        <h4>Mes rendez-vous du jour</h4>
+                        <p>{{ rdv_aujourd_hui|length }}</p>
+                    </div>
+                </button>
+                <button class="info-card stat-card-btn" data-target="reparations">
+                    <div class="info-icon"><i class="fa-solid fa-spinner"></i></div>
+                    <div>
+                        <h4>Réparations en cours</h4>
+                        <p>{{ reparations_en_cours|length }}</p>
+                    </div>
+                </button>
+                <button class="info-card stat-card-btn" data-target="historique-reparations">
+                    <div class="info-icon"><i class="fa-solid fa-check-circle"></i></div>
+                    <div>
+                        <h4>Réparations terminées</h4>
+                        <p>{{ reparations_terminees|length }}</p>
+                    </div>
+                </button>
+                <button class="info-card stat-card-btn" data-target="historique-reparations">
+                    <div class="info-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div>
+                        <h4>Appareils prêts à récupérer</h4>
+                        <p>{{ appareils_prets|length }}</p>
+                    </div>
+                </button>
+                <button class="info-card stat-card-btn" data-target="clients">
+                    <div class="info-icon"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <h4>Mes clients</h4>
+                        <p>{{ clients_count }}</p>
+                    </div>
+                </button>
+                <button class="info-card stat-card-btn" data-target="disponibilites">
+                    <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <h4>Mes disponibilités</h4>
+                        <p>{{ disponibilites|length }}</p>
+                    </div>
+                </button>
+            </div>
+            <div class="tech-grid-two">
+                <article class="tech-card">
+                    <h3><i class="fa-solid fa-bell"></i> Alertes récentes</h3>
+                    <ul class="tech-notif-list">
+                        {% for notif in notifications[:5] %}
+                        <li class="tech-notif-item {{ 'non-lue' if not notif.lu else '' }}">
+                            <div>
+                                <strong>{{ notif.message[:80] }}{% if notif.message|length > 80 %}...{% endif %}</strong>
+                                <span>{{ notif.date }}</span>
+                            </div>
+                        </li>
+                        {% else %}
+                        <li>Aucune notification récente.</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+                <article class="tech-card">
+                    <h3><i class="fa-solid fa-clipboard-list"></i> Résumé des actions</h3>
+                    <div class="tech-card-list">
+                        <div>Clients suivis : <strong>{{ clients_count }}</strong></div>
+                        <div>Réparations actives : <strong>{{ reparations_en_cours|length }}</strong></div>
+                        <div>Notifications à traiter : <strong>{{ notifications | selectattr('lu', 'equalto', false) | list | length }}</strong></div>
+                        <div>Disponibilités inscrites : <strong>{{ disponibilites|length }}</strong></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-clients">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Clients</p>
+                    <h2>Mes clients</h2>
+                </div>
+                <div class="tech-actions">
+                    <input type="search" class="search-input" data-table="clients-table" placeholder="Rechercher un client, appareil ou téléphone...">
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="table-wrapper">
+                    <table id="clients-table" class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Téléphone</th>
+                                <th>Appareil</th>
+                                <th>Date de dépôt</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in clients_rows %}
+                            <tr class="searchable-row">
+                                <td>{{ client.client_nom }}</td>
+                                <td>{{ client.telephone }}</td>
+                                <td>{{ client.appareil }}</td>
+                                <td>{{ client.date_depot }}</td>
+                                <td><span class="status-pill">{{ client.statut }}</span></td>
+                                <td><a href="{{ url_for('dashboard.technicien_reparation_detail', rdv_id=client.rdv_id) }}" class="btn btn-sm">Voir les détails</a></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="6">Aucun client assigné pour le moment.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-reparations">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Réparations</p>
+                    <h2>Mes réparations</h2>
+                </div>
+                <div class="tech-actions">
+                    <input type="search" class="search-input" data-table="reparations-table" placeholder="Rechercher une réparation...">
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="table-wrapper">
+                    <table id="reparations-table" class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Téléphone</th>
+                                <th>Type</th>
+                                <th>Marque</th>
+                                <th>Modèle</th>
+                                <th>Panne déclarée</th>
+                                <th>Date dépôt</th>
+                                <th>Priorité</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rdv in reparations_rows %}
+                            <tr class="searchable-row">
+                                <td>{{ rdv.client_nom }}</td>
+                                <td>{{ rdv.telephone }}</td>
+                                <td>{{ rdv.type }}</td>
+                                <td>{{ rdv.marque }}</td>
+                                <td>{{ rdv.modele }}</td>
+                                <td>{{ rdv.panne }}</td>
+                                <td>{{ rdv.dateDepot }}</td>
+                                <td>{{ rdv.priorite }}</td>
+                                <td><span class="status-pill">{{ rdv.statut }}</span></td>
+                                <td><a href="{{ url_for('dashboard.technicien_reparation_detail', rdv_id=rdv.rdv_id) }}" class="btn btn-sm">Voir les détails</a></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="10">Aucune réparation assignée pour le moment.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-historique-reparations">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Historique</p>
+                    <h2>Historique des réparations</h2>
+                </div>
+                <div class="tech-actions">
+                    <input type="search" class="search-input" data-table="historique-reparations-table" placeholder="Rechercher dans l'historique...">
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="table-wrapper">
+                    <table id="historique-reparations-table" class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Appareil</th>
+                                <th>Date</th>
+                                <th>Statut final</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rdv in historique_reparations %}
+                            <tr class="searchable-row">
+                                <td>{{ rdv.client_nom }}</td>
+                                <td>{{ rdv.type }}</td>
+                                <td>{{ rdv.dateDepot }}</td>
+                                <td><span class="status-pill">{{ rdv.statut }}</span></td>
+                                <td><a href="{{ url_for('dashboard.technicien_reparation_detail', rdv_id=rdv.rdv_id) }}" class="btn btn-sm">Voir les détails</a></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5">Aucun historique de réparations trouvé.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-historique-rendezvous">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Historique</p>
+                    <h2>Historique des rendez-vous</h2>
+                </div>
+                <div class="tech-actions">
+                    <input type="search" class="search-input" data-table="historique-rendezvous-table" placeholder="Rechercher dans l'historique...">
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="table-wrapper">
+                    <table id="historique-rendezvous-table" class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Heure</th>
+                                <th>Appareil</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rdv in historique_rendezvous %}
+                            <tr class="searchable-row">
+                                <td>{{ rdv.client_nom }}</td>
+                                <td>{{ rdv.date }}</td>
+                                <td>{{ rdv.heure }}</td>
+                                <td>{{ rdv.type }}</td>
+                                <td><span class="status-pill">{{ rdv.statut }}</span></td>
+                                <td><a href="{{ url_for('dashboard.technicien_reparation_detail', rdv_id=rdv.rdv_id) }}" class="btn btn-sm">Voir les détails</a></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="6">Aucun rendez-vous trouvé.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-disponibilites">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Disponibilités</p>
+                    <h2>Mes créneaux</h2>
+                </div>
+            </div>
+            <div class="tech-card" id="techCalendarCard">
+                <!-- Le calendrier interactif sera injecté ici -->
+            </div>
+
+            <script id="techDisposData" type="application/json">
+                {{ disponibilites | tojson }}
+            </script>
+            <div class="tech-card">
+                <h3>Demande de modification</h3>
+                <form method="POST" action="{{ url_for('dashboard.demander_modification_disponibilite') }}">
+                    <textarea name="demande_modification" rows="4" placeholder="Expliquez le changement de disponibilité souhaité..."></textarea>
+                    <button type="submit" class="btn btn-primary">Envoyer à la secrétaire</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-notifications">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Notifications</p>
+                    <h2>Mes notifications</h2>
+                </div>
+            </div>
+            <div class="tech-card">
+                <div class="table-wrapper">
+                    <table class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for notif in notifications %}
+                            <tr>
+                                <td>{{ notif.message }}</td>
+                                <td>{{ notif.date }}</td>
+                                <td>{{ 'Non lue' if not notif.lu else 'Lue' }}</td>
+                                <td>
+                                    {% if not notif.lu %}
+                                    <a href="{{ url_for('dashboard.technicien_notification_lue', notif_id=notif._id) }}" class="btn btn-sm">Marquer lu</a>
+                                    {% endif %}
+                                    <form method="post" action="{{ url_for('dashboard.supprimer_notification', notif_id=notif._id) }}" style="display:inline; margin-left:0.5rem;">
+                                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4">Aucune notification.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-panel" id="panel-profil">
+            <div class="tech-section-header">
+                <div>
+                    <p class="tech-kicker">Mon profil</p>
+                    <h2>Informations personnelles</h2>
+                </div>
+            </div>
+            <div class="tech-grid-two">
+                <div class="tech-card">
+                    <h3>Mes informations</h3>
+                    <form method="POST" action="{{ url_for('dashboard.modifier_profil_technicien') }}">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" value="{{ user.prenom }} {{ user.nom }}" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Rôle</label>
+                            <input type="text" value="Technicien" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="text" name="telephone" value="{{ user.telephone or '' }}" placeholder="Téléphone">
+                        </div>
+                        <div class="form-group">
+                            <label>Adresse</label>
+                            <input type="text" name="adresse" value="{{ user.adresse or '' }}" placeholder="Adresse complète">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                    </form>
+                </div>
+                <div class="tech-card">
+                    <h3>Photo de profil</h3>
+                    <div class="profile-photo-preview">
+                        {% if user.photo %}
+                        <img src="{{ url_for('static', filename=user.photo) }}" alt="Photo de profil">
+                        {% else %}
+                        <div class="profile-placeholder"><i class="fa-solid fa-user"></i></div>
+                        {% endif %}
+                    </div>
+                    <form method="POST" action="{{ url_for('dashboard.modifier_photo_technicien') }}" enctype="multipart/form-data">
+                        <input type="file" name="photo" accept="image/png, image/jpeg, image/jpg, image/gif">
+                        <button type="submit" class="btn btn-secondary">Changer ma photo</button>
+                    </form>
+                </div>
+            </div>
+            <div class="tech-card">
+                <h3>Modifier mon mot de passe</h3>
+                <form method="POST" action="{{ url_for('dashboard.modifier_motdepasse_technicien') }}">
+                    <div class="form-group">
+                        <label>Ancien mot de passe</label>
+                        <input type="password" name="ancien_mdp" placeholder="Ancien mot de passe">
+                    </div>
+                    <div class="form-group">
+                        <label>Nouveau mot de passe</label>
+                        <input type="password" name="nouveau_mdp" placeholder="Nouveau mot de passe">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirmer le mot de passe</label>
+                        <input type="password" name="confirmer_mdp" placeholder="Confirmer le mot de passe">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Changer le mot de passe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/dashboard_technicien.js') }}"></script>
+</body>
+</html>

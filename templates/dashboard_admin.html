@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>repairBOU Admin - SaaS Control Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_admin.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                    <h3>repairBOU</h3>
+                    <p>Super Admin</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="side-btn active" data-tab="accueil">
+                    <i class="fa-solid fa-chart-pie"></i> Vue d'ensemble
+                </button>
+                <button class="side-btn" data-tab="structures">
+                    <i class="fa-solid fa-building"></i> Structures
+                </button>
+                <button class="side-btn" data-tab="statistiques">
+                    <i class="fa-solid fa-chart-line"></i> Stats Globales
+                </button>
+                <button class="side-btn" data-tab="notifications">
+                    <i class="fa-solid fa-bullhorn"></i> Annonces
+                </button>
+                <button class="side-btn" data-tab="logs">
+                    <i class="fa-solid fa-clipboard-list"></i> Journal d'activité
+                </button>
+                <button class="side-btn" data-tab="settings">
+                    <i class="fa-solid fa-sliders"></i> Paramètres
+                </button>
+                <button class="side-btn" data-tab="profil">
+                    <i class="fa-solid fa-user-gear"></i> Mon Profil
+                </button>
+            </nav>
+            <a href="{{ url_for('auth.logout') }}" class="sidebar-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+            </a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+            
+            <!-- TOP NAVBAR WITH GLOBAL SEARCH -->
+            <header class="admin-topbar">
+                <div class="global-search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Recherche globale (structure, responsable, client)...">
+                    <div id="globalSearchResults" class="search-results-dropdown" style="display:none;"></div>
+                </div>
+                <div class="admin-profile-badge">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <span>{{ user.prenom }} {{ user.nom }}</span>
+                </div>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- TABS CONTENT -->
+
+            <!-- VUE D'ENSEMBLE -->
+            <section class="tab-content active" id="tab-accueil">
+                <div class="page-header">
+                    <h2>Tableau de bord de la Plateforme</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="float-card clickable-card" data-target-tab="structures" data-filter="">
+                        <div class="float-card-icon structures-icon"><i class="fa-solid fa-building"></i></div>
+                        <div>
+                            <h4>Total Structures</h4>
+                            <p class="big-number">{{ nb_structures }}</p>
+                        </div>
+                    </div>
+                    <div class="float-card clickable-card" data-target-tab="structures" data-filter="actif">
+                        <div class="float-card-icon active-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <h4>Structures Actives</h4>
+                            <p class="big-number">{{ nb_actives }}</p>
+                        </div>
+                    </div>
+                    <div class="float-card clickable-card" data-target-tab="structures" data-filter="En attente">
+                        <div class="float-card-icon pending-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h4>En Attente</h4>
+                            <p class="big-number">{{ nb_en_attente }}</p>
+                        </div>
+                    </div>
+                    <div class="float-card">
+                        <div class="float-card-icon users-icon"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <h4>Utilisateurs Totaux</h4>
+                            <p class="big-number">{{ nb_utilisateurs }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h3>repairBOU SaaS Manager</h3>
+                        <p>Contrôlez et supervisez l'ensemble des structures connectées à la plateforme à partir d'un point central.</p>
+                    </div>
+                    <i class="fa-solid fa-globe welcome-icon"></i>
+                </div>
+            </section>
+
+            <!-- GESTION DES STRUCTURES -->
+            <section class="tab-content" id="tab-structures" style="display:none;">
+                <div class="page-header">
+                    <h2>Gestion des Structures</h2>
+                    <button class="btn-primary" id="openAddStructBtn"><i class="fa-solid fa-plus"></i> Ajouter une Structure</button>
+                </div>
+
+                <div class="table-toolbar">
+                    <input type="search" id="structSearchInput" placeholder="Rechercher une structure par nom...">
+                    <select id="structFilterSelect">
+                        <option value="">Tous les statuts</option>
+                        <option value="actif">Active</option>
+                        <option value="En attente">En attente</option>
+                        <option value="suspendu">Suspendue</option>
+                        <option value="refusé">Refusée</option>
+                    </select>
+                </div>
+
+                <div class="gestion-table-wrap">
+                    <table class="gestion-table" id="structuresTable">
+                        <thead>
+                            <tr>
+                                <th>Logo</th>
+                                <th>Nom</th>
+                                <th>Adresse</th>
+                                <th>Téléphone</th>
+                                <th>Email</th>
+                                <th>Responsable</th>
+                                <th>Date d'inscription</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in structures_summary %}
+                            <tr data-statut="{{ s.statut }}">
+                                <td>
+                                    {% if s.image %}
+                                    <img src="{{ s.image }}" class="table-logo-preview" alt="logo">
+                                    {% else %}
+                                    <div class="table-logo-placeholder">{{ s.nom[0] }}</div>
+                                    {% endif %}
+                                </td>
+                                <td><strong>{{ s.nom }}</strong></td>
+                                <td>{{ s.adresse }}</td>
+                                <td>{{ s.contact }}</td>
+                                <td>{{ s.email or '—' }}</td>
+                                <td>{{ s.responsable }}</td>
+                                <td>{{ s.dateCreation }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ s.statut }}">
+                                        {{ s.statut | capitalize }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-info view-details-btn" data-id="{{ s._id }}">Détails</button>
+                                        
+                                        {% if s.statut == 'En attente' %}
+                                        <form method="POST" action="{{ url_for('dashboard.admin_structure_valider', struct_id=s._id) }}" style="display:inline;">
+                                            <button class="btn btn-sm btn-success">Valider</button>
+                                        </form>
+                                        <form method="POST" action="{{ url_for('dashboard.admin_structure_refuser', struct_id=s._id) }}" style="display:inline;">
+                                            <button class="btn btn-sm btn-warning">Refuser</button>
+                                        </form>
+                                        {% endif %}
+
+                                        {% if s.statut == 'actif' %}
+                                        <form method="POST" action="{{ url_for('dashboard.admin_structure_suspendre', struct_id=s._id) }}" style="display:inline;">
+                                            <button class="btn btn-sm btn-warning">Suspendre</button>
+                                        </form>
+                                        {% elif s.statut == 'suspendu' %}
+                                        <form method="POST" action="{{ url_for('dashboard.admin_structure_reactiver', struct_id=s._id) }}" style="display:inline;">
+                                            <button class="btn btn-sm btn-success">Réactiver</button>
+                                        </form>
+                                        {% endif %}
+
+                                        <form method="POST" action="{{ url_for('dashboard.admin_structure_supprimer', struct_id=s._id) }}" style="display:inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette structure et TOUS ses comptes ?')">
+                                            <button class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="9" class="no-data">Aucune structure enregistrée.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- STATISTIQUES GLOBALES -->
+            <section class="tab-content" id="tab-statistiques" style="display:none;">
+                <div class="page-header">
+                    <h2>Statistiques Globales</h2>
+                </div>
+                <div class="stats-graphs-grid">
+                    <div class="chart-card">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Répartition des Structures</h3>
+                        <div class="chart-container">
+                            <canvas id="structuresStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fa-solid fa-chart-line"></i> Évolution de la Plateforme (Inscriptions)</h3>
+                        <div class="chart-container">
+                            <canvas id="platformEvolutionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANNONCES GLOBALES -->
+            <section class="tab-content" id="tab-notifications" style="display:none;">
+                <div class="page-header">
+                    <h2>Diffuser une annonce générale</h2>
+                </div>
+                <div class="admin-card">
+                    <p class="card-description">Ce message sera immédiatement envoyé en temps réel aux secrétaires, techniciens et responsables administratifs de toutes les structures actives.</p>
+                    <form method="POST" action="{{ url_for('dashboard.admin_notification_generale') }}" class="annonce-form">
+                        <div class="form-group">
+                            <label for="annonceMessage">Message d'alerte / maintenance / mise à jour</label>
+                            <textarea id="annonceMessage" name="message" rows="6" placeholder="Saisissez votre annonce ici..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Diffuser le message</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- JOURNAL D'ACTIVITE -->
+            <section class="tab-content" id="tab-logs" style="display:none;">
+                <div class="page-header">
+                    <h2>Journal d'Activité</h2>
+                </div>
+                <div class="gestion-table-wrap">
+                    <table class="gestion-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Heure</th>
+                                <th>Utilisateur</th>
+                                <th>Action</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr>
+                                <td>{{ log.date }}</td>
+                                <td>{{ log.heure }}</td>
+                                <td><strong>{{ log.utilisateur }}</strong></td>
+                                <td>{{ log.action }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info view-log-details" data-details='{{ log.details | tojson | safe }}'>Voir</button>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="no-data">Aucun événement journalisé.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PARAMETRES -->
+            <section class="tab-content" id="tab-settings" style="display:none;">
+                <div class="page-header">
+                    <h2>Paramètres Système</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="admin-card">
+                        <h3>Configuration de l'application</h3>
+                        <form method="POST" action="{{ url_for('dashboard.admin_settings_update') }}">
+                            <div class="form-group">
+                                <label>Nom de l'application</label>
+                                <input type="text" name="app_name" value="{{ config.app_name }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Couleur principale (Hex)</label>
+                                <input type="color" name="primary_color" value="{{ config.primary_color }}" style="height:45px; padding:0;">
+                            </div>
+                            <button type="submit" class="btn-primary">Enregistrer les modifications</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Base de données (MongoDB)</h3>
+                        <p class="card-description">Sauvegardez l'état de la plateforme RepairBOU ou restaurez-la depuis une sauvegarde précédente.</p>
+                        <div class="db-actions" style="margin-top:1.5rem; display:flex; gap:1rem;">
+                            <form method="POST" action="{{ url_for('dashboard.admin_settings_backup') }}">
+                                <button type="submit" class="btn btn-success"><i class="fa-solid fa-download"></i> Sauvegarder la DB</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('dashboard.admin_settings_restore') }}" onsubmit="return confirm('Restauration critique : Êtes-vous sûr de vouloir écraser les données actuelles ?')">
+                                <button type="submit" class="btn btn-danger"><i class="fa-solid fa-upload"></i> Restaurer la DB</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFIL -->
+            <section class="tab-content" id="tab-profil" style="display:none;">
+                <div class="page-header">
+                    <h2>Mon Profil Administrateur</h2>
+                </div>
+                <div class="profil-grid">
+                    <div class="profil-info-card">
+                        <h3>Modifier mes informations</h3>
+                        <form method="POST" action="{{ url_for('dashboard.admin_profil_modifier') }}">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nom complet</label>
+                                    <input type="text" value="{{ user.prenom }} {{ user.nom }}" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Téléphone</label>
+                                    <input type="text" name="telephone" value="{{ user.telephone or '' }}" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email d'administration</label>
+                                <input type="email" name="email" value="{{ user.email }}" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nouveau mot de passe</label>
+                                    <input type="password" name="mot_de_passe" placeholder="Optionnel (laisser vide)">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirmer</label>
+                                    <input type="password" name="confirmer_mdp" placeholder="Optionnel (laisser vide)">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Enregistrer les changements</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL DETAILS STRUCTURE -->
+    <div class="modal-overlay" id="structDetailsModal" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Détails de la Structure</h3>
+                <button type="button" class="modal-close" id="closeStructDetailsBtn">×</button>
+            </div>
+            <div class="modal-body" id="structDetailsBody">
+                <!-- Ajax content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAILS LOG -->
+    <div class="modal-overlay" id="logDetailsModal" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Détails du Log</h3>
+                <button type="button" class="modal-close" id="closeLogDetailsBtn">×</button>
+            </div>
+            <div class="modal-body" id="logDetailsBody">
+                <!-- Details object rendering -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJOUTER STRUCTURE -->
+    <div class="modal-overlay" id="addStructModal" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Ajouter une nouvelle structure</h3>
+                <button type="button" class="modal-close" id="closeAddStructBtn">×</button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{{ url_for('dashboard.admin_structure_ajouter') }}" class="add-struct-form">
+                    <div class="form-group">
+                        <label>Nom de la structure</label>
+                        <input type="text" name="nom" required placeholder="FastFix Sarl">
+                    </div>
+                    <div class="form-group">
+                        <label>Adresse complète</label>
+                        <input type="text" name="adresse" required placeholder="Logbessou, Douala">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Téléphone contact</label>
+                            <input type="tel" name="contact" required placeholder="6XXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Email structure</label>
+                            <input type="email" name="email" placeholder="contact@fastfix.com">
+                        </div>
+                    </div>
+                    <h4 style="margin: 1rem 0 0.5rem 0; color: var(--accent);">Compte du Responsable</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" name="nom_resp" required placeholder="Nom">
+                        </div>
+                        <div class="form-group">
+                            <label>Prénom</label>
+                            <input type="text" name="prenom_resp" required placeholder="Prénom">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sexe</label>
+                            <select name="sexe_resp" required>
+                                <option value="F">Féminin (F)</option>
+                                <option value="M">Masculin (M)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone responsable</label>
+                            <input type="tel" name="telephone_resp" required placeholder="6XXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email de connexion (admin)</label>
+                        <input type="email" name="email_resp" required placeholder="admin@fastfix.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" name="mot_de_passe" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top:1rem; width:100%;">Enregistrer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts data -->
+    <script id="structuresSummaryData" type="application/json">
+        {{ structures_summary | tojson }}
+    </script>
+
+    <script src="{{ url_for('static', filename='js/dashboard_admin.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ structure.nom if structure else 'repairBOU' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_client.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --accent: {{ couleur_accent }}; }
+    </style>
+</head>
+<body class="dash-body">
+
+    <!-- TOP NAV : 2 onglets uniquement -->
+    <header class="dash-header">
+        <div class="dash-header-left">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>repairBOU</span>
+        </div>
+
+        <nav class="dash-tabs">
+            <button class="tab-btn active"><i class="fa-solid fa-house"></i> Accueil</button>
+            <a href="{{ url_for('dashboard.client') }}?tab=rendezvous" class="tab-btn">
+                <i class="fa-solid fa-calendar-check"></i> Prendre RDV
+            </a>
+        </nav>
+
+        <div class="dash-header-right">
+            <div class="avatar-menu">
+                {% if user.photo %}
+                <img src="{{ url_for('static', filename=user.photo) }}" class="avatar-photo" alt="avatar">
+                {% else %}
+                <div class="avatar-circle">{{ user.prenom[0] }}{{ user.nom[0] }}</div>
+                {% endif %}
+                <span>{{ user.prenom }}</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn-logout" title="Déconnexion">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- BANDEAU STRUCTURE -->
+    {% if structure %}
+    <section class="structure-banner">
+        <img src="{{ structure.image if structure.image else url_for('static', filename='images/structure-default.png') }}" alt="{{ structure.nom }}">
+        <div class="structure-info">
+            <h3>{{ structure.nom }}</h3>
+            <p><i class="fa-solid fa-location-dot"></i> {{ structure.adresse }} &nbsp; | &nbsp; <i class="fa-solid fa-phone"></i> {{ structure.contact }}</p>
+        </div>
+    </section>
+    {% endif %}
+
+    <main class="dash-main">
+
+        <div class="vitrine-hero">
+            <h2>Bienvenue chez {{ structure.nom if structure else 'repairBOU' }}</h2>
+            <p>Découvrez nos services et prenez rendez-vous en toute simplicité.</p>
+        </div>
+
+        {% if services_structure %}
+        <h3 class="section-heading">Nos services</h3>
+        <div class="services-carousel">
+            {% for service in services_structure %}
+            <div class="service-slide">
+                <img src="{{ service.image }}" alt="{{ service.nom }}">
+                <div class="service-overlay">
+                    <h4>{{ service.nom }}</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if expertise_texte %}
+        <div class="expertise-section">
+            <h3 class="section-heading">Nos expertises</h3>
+            <p class="expertise-text">{{ expertise_texte }}</p>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/structure_accueil.js') }}"></script>
+</body>
+</html>

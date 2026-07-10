@@ -1,0 +1,33 @@
+:root {
+    --cyan: #0891b2;
+    --orange: #f97316;
+    --rose: #ec4899;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light-bg: #f8fafc;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--dark);
+    background-color: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 2.5rem;
+}

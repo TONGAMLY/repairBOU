@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inscription.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+    <a href="{{ url_for('accueil') }}" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Accueil
+    </a>
+
+    <div class="login-wrapper">
+        <div class="login-card inscription-card">
+
+            <h1 class="login-welcome">BIENVENUE À repairBOU</h1>
+
+            <div class="login-logo">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+
+            <h2 class="login-title">Créer un compte Client</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.inscription') }}" class="login-form" novalidate>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" required placeholder="Votre nom">
+                        <span class="erreur-champ" id="erreur-nom"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" required placeholder="Votre prénom">
+                        <span class="erreur-champ" id="erreur-prenom"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    <span class="erreur-champ" id="erreur-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" required placeholder="6XXXXXXXX">
+                    <span class="erreur-champ" id="erreur-telephone"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mot_de_passe">Mot de passe</label>
+                        <input type="password" id="mot_de_passe" name="mot_de_passe" required placeholder="••••••••">
+                        <span class="erreur-champ" id="erreur-mdp"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmer_mdp">Confirmer</label>
+                        <input type="password" id="confirmer_mdp" name="confirmer_mdp" required placeholder="••••••••">
+                        <span class="erreur-champ" id="erreur-confirm"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sexe">Sexe</label>
+                    <select id="question_secrete" name="question_secrete" required>
+                        <option value="">-- Choisissez une option --</option>
+                        <option value="F">F</option>
+                        <option value="M">M</option>
+                    </select>
+
+                    <div class="form-group">
+                    <label for="question_secrete">Question secrète</label>
+                    <select id="question_secrete" name="question_secrete" required>
+                        <option value="">-- Choisissez une question --</option>
+                        <option value="animal">Quel est le nom de votre premier animal ?</option>
+                        <option value="ville">Dans quelle ville êtes-vous né(e) ?</option>
+                        <option value="ecole">Quel est le nom de votre première école ?</option>
+                        <option value="plat">Quel est votre plat préféré ?</option>
+                    </select>
+                    <span class="erreur-champ" id="erreur-question"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="reponse_secrete">Réponse</label>
+                    <input type="text" id="reponse_secrete" name="reponse_secrete" required placeholder="Votre réponse">
+                    <span class="erreur-champ" id="erreur-reponse"></span>
+                </div>
+
+            
+                <div class="structures-section">
+                    <label class="structures-label">Choisissez votre structure</label>
+                    <input type="hidden" name="structure_id" id="structure_id">
+                    <span class="erreur-champ" id="erreur-structure"></span>
+
+                    <div class="structures-grid">
+                        {% for structure in structures %}
+                        <div class="structure-card" data-id="{{ structure._id }}">
+                            <img src="{{ structure.image if structure.image else url_for('static', filename='images/structure-default.png') }}" alt="{{ structure.nom }}">
+                            <h4>{{ structure.nom }}</h4>
+                            <p><i class="fa-solid fa-location-dot"></i> {{ structure.adresse }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">S'inscrire</button>
+            </form>
+
+            <p class="login-footer-text">
+                Déjà un compte ? <a href="{{ url_for('auth.login') }}">Se connecter</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/inscription.js') }}"></script>
+</body>
+</html>

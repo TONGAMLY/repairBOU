@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails réparation - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_technicien.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: {{ couleur_accent }};
+        }
+    </style>
+</head>
+<body class="tech-body">
+<div class="tech-main" style="margin-left:auto; margin-right:auto; max-width:1100px; padding:2rem;">
+    <a href="{{ url_for('dashboard.technicien') }}" class="btn btn-secondary" style="margin-bottom:1rem;"><i class="fa-solid fa-arrow-left"></i> Retour au dashboard</a>
+    <div class="tech-card">
+        <div class="tech-section-header">
+            <div>
+                <p class="tech-kicker">Fiche réparation</p>
+                <h2>{{ rdv.type or rdv.appareil or 'Réparation' }}</h2>
+            </div>
+            <div class="tech-summary">
+                <span><strong>Statut :</strong> {{ rdv.statut }}</span>
+                <span><strong>Date dépôt :</strong> {{ rdv.dateDepot }}</span>
+            </div>
+        </div>
+        <div class="tech-grid-two">
+            <div class="tech-card" style="padding:1.5rem;">
+                <h3><i class="fa-solid fa-user"></i> Informations client</h3>
+                <div class="form-group"><label>Nom</label><input type="text" disabled value="{{ client.nom }}"></div>
+                <div class="form-group"><label>Téléphone</label><input type="text" disabled value="{{ client.telephone }}"></div>
+                <div class="form-group"><label>Adresse</label><input type="text" disabled value="{{ client.adresse or '—' }}"></div>
+            </div>
+            <div class="tech-card" style="padding:1.5rem;">
+                <h3><i class="fa-solid fa-mobile-screen-button"></i> Informations appareil</h3>
+                <div class="form-group"><label>Type</label><input type="text" disabled value="{{ rdv.type }}"></div>
+                <div class="form-group"><label>Marque</label><input type="text" disabled value="{{ rdv.marque }}"></div>
+                <div class="form-group"><label>Modèle</label><input type="text" disabled value="{{ rdv.modele }}"></div>
+                <div class="form-group"><label>Numéro de série</label><input type="text" disabled value="{{ rdv.numero_serie or '—' }}"></div>
+            </div>
+        </div>
+        <div class="tech-card" style="margin-top:1.5rem; padding:1.5rem;">
+            <h3><i class="fa-solid fa-wrench"></i> Panne déclarée</h3>
+            <p>{{ rdv.panne }}</p>
+        </div>
+        <form method="POST" action="{{ url_for('dashboard.technicien_reparation_detail', rdv_id=rdv.rdv_id) }}">
+            <div class="tech-grid-two" style="margin-top:1.5rem; gap:1.5rem;">
+                <div class="tech-card" style="padding:1.5rem;">
+                    <h3><i class="fa-solid fa-stethoscope"></i> Diagnostic</h3>
+                    <div class="form-group"><label>Cause de la panne</label><textarea name="cause_panne">{{ rdv.diagnostic.cause if rdv.diagnostic else '' }}</textarea></div>
+                    <div class="form-group"><label>Tests réalisés</label><textarea name="tests_realises">{{ rdv.diagnostic.tests if rdv.diagnostic else '' }}</textarea></div>
+                    <div class="form-group"><label>Résultat obtenu</label><textarea name="resultat_obtenu">{{ rdv.diagnostic.resultat if rdv.diagnostic else '' }}</textarea></div>
+                </div>
+                <div class="tech-card" style="padding:1.5rem;">
+                    <h3><i class="fa-solid fa-arrow-right-to-bracket"></i> Statut & maintenance</h3>
+                    <div class="form-group">
+                        <label>Statut</label>
+                        <select name="statut">
+                            <option value="En attente" {% if rdv.statut == 'En attente' %}selected{% endif %}>En attente</option>
+                            <option value="Diagnostic en cours" {% if rdv.statut == 'Diagnostic en cours' %}selected{% endif %}>Diagnostic en cours</option>
+                            <option value="Réparation en cours" {% if rdv.statut == 'Réparation en cours' %}selected{% endif %}>Réparation en cours</option>
+                            <option value="En attente de pièces" {% if rdv.statut == 'En attente de pièces' %}selected{% endif %}>En attente de pièces</option>
+                            <option value="Test de fonctionnement" {% if rdv.statut == 'Test de fonctionnement' %}selected{% endif %}>Test de fonctionnement</option>
+                            <option value="Réparation terminée" {% if rdv.statut == 'Réparation terminée' %}selected{% endif %}>Réparation terminée</option>
+                            <option value="Prêt à être récupéré" {% if rdv.statut == 'Prêt à être récupéré' %}selected{% endif %}>Prêt à être récupéré</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Temps de réparation</label><input type="text" name="temps_reparation" value="{{ rdv.temps_reparation or '' }}" placeholder="Ex: 2h30"></div>
+                    <div class="form-group"><label>Observations techniques</label><textarea name="observations">{{ rdv.observations or '' }}</textarea></div>
+                </div>
+            </div>
+
+            <div class="tech-card" style="margin-top:1.5rem; padding:1.5rem;">
+                <h3><i class="fa-solid fa-box-open"></i> Pièces remplacées</h3>
+                <div class="table-wrapper">
+                    <table class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Quantité</th>
+                                <th>Prix unitaire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set pieces = rdv.pieces_remplacees or [] %}
+                            {% for i in range(4) %}
+                            <tr>
+                                <td><input type="text" name="piece_nom[]" value="{{ pieces[i].nom if pieces|length > i else '' }}"></td>
+                                <td><input type="text" name="piece_qte[]" value="{{ pieces[i].quantite if pieces|length > i else '' }}"></td>
+                                <td><input type="text" name="piece_prix[]" value="{{ pieces[i].prix_unitaire if pieces|length > i else '' }}"></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1rem;">
+                <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+            </div>
+        </form>
+
+        <div class="tech-card" style="margin-top:1.5rem; padding:1.5rem;">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Journal d'activité</h3>
+            <div class="table-wrapper">
+                <table class="tech-table">
+                    <thead>
+                        <tr><th>Date</th><th>Heure</th><th>Utilisateur</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for event in rdv.historique %}
+                        <tr>
+                            {% set parts = event.date.split(' ') %}
+                            <td>{{ parts[0] }}</td>
+                            <td>{{ parts[1] if parts|length > 1 else '—' }}</td>
+                            <td>{{ event.utilisateur }}</td>
+                            <td>{{ event.action }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4">Aucun événement enregistré.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

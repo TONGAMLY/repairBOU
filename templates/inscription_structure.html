@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Structure - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inscription.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .inscription-card {
+            max-width: 700px !important;
+            width: 100% !important;
+        }
+        .section-title-form {
+            font-size: 1.15rem;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.3rem;
+            margin: 1.5rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <a href="{{ url_for('accueil') }}" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Accueil
+    </a>
+
+    <div class="login-wrapper">
+        <div class="login-card inscription-card">
+
+            <h1 class="login-welcome">BIENVENUE À repairBOU</h1>
+
+            <div class="login-logo">
+                <i class="fa-solid fa-building-shield"></i>
+            </div>
+
+            <h2 class="login-title">Enregistrer votre structure</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.inscription_structure') }}" class="login-form">
+                
+                <div class="section-title-form">
+                    <i class="fa-solid fa-building"></i> Informations de la structure
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom_structure">Nom de la structure</label>
+                        <input type="text" id="nom_structure" name="nom_structure" required placeholder="Ex: FastFix Douala">
+                    </div>
+                    <div class="form-group">
+                        <label for="email_structure">Email de contact</label>
+                        <input type="email" id="email_structure" name="email_structure" required placeholder="contact@structure.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adresse_structure">Adresse complète</label>
+                        <input type="text" id="adresse_structure" name="adresse_structure" required placeholder="Quartier, Ville">
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone_structure">Téléphone</label>
+                        <input type="tel" id="telephone_structure" name="telephone_structure" required placeholder="6XXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="section-title-form">
+                    <i class="fa-solid fa-user-tie"></i> Compte du responsable admin
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom_resp">Nom</label>
+                        <input type="text" id="nom_resp" name="nom_resp" required placeholder="Nom du responsable">
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom_resp">Prénom</label>
+                        <input type="text" id="prenom_resp" name="prenom_resp" required placeholder="Prénom du responsable">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email_resp">Email de connexion (admin)</label>
+                        <input type="email" id="email_resp" name="email_resp" required placeholder="admin@exemple.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone_resp">Téléphone responsable</label>
+                        <input type="tel" id="telephone_resp" name="telephone_resp" required placeholder="6XXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sexe_resp">Sexe</label>
+                        <select id="sexe_resp" name="sexe_resp" required>
+                            <option value="">-- Choisir --</option>
+                            <option value="F">Féminin (F)</option>
+                            <option value="M">Masculin (M)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="visibility: hidden;">
+                        <!-- empty col -->
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mot_de_passe">Mot de passe</label>
+                        <input type="password" id="mot_de_passe" name="mot_de_passe" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmer_mdp">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmer_mdp" name="confirmer_mdp" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" style="margin-top: 1.5rem;">Soumettre la demande</button>
+            </form>
+
+            <p class="login-footer-text">
+                Déjà un compte ? <a href="{{ url_for('auth.login') }}">Se connecter</a>
+            </p>
+
+        </div>
+    </div>
+</body>
+</html>

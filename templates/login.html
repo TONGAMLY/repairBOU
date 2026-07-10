@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - repairBOU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+    <a href="{{ url_for('accueil') }}" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i> Accueil
+    </a>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+
+            <h1 class="login-welcome">BIENVENUE À repairBOU</h1>
+
+            <div class="login-logo">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+
+            <h2 class="login-title">Connexion</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.login') }}" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="mot_de_passe" name="mot_de_passe" required placeholder="••••••••">
+                        <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="se_souvenir"> Se souvenir de moi
+                    </label>
+                   <a href="{{ url_for('auth.mot_de_passe_oublie') }}" class="forgot-password">Mot de passe oublié ?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Se connecter</button>
+            </form>
+
+            <p class="login-footer-text">
+                Pas encore de compte ? <a href="{{ url_for('auth.inscription') }}">S'inscrire comme Client</a> | <a href="{{ url_for('auth.inscription_structure') }}">Inscrire une Structure</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>
